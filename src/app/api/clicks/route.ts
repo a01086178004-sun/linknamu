@@ -8,6 +8,21 @@ const COLLECTION = "link_clicks";
 // MONGODB_URI configured. Resets whenever the server restarts.
 const memoryCounts = new Map<string, number>();
 
+export async function GET() {
+  const clientPromise = getMongoClientPromise();
+
+  if (!clientPromise) {
+    return NextResponse.json({ counts: Object.fromEntries(memoryCounts) });
+  }
+
+  const client = await clientPromise;
+  const collection = client.db(DB_NAME).collection(COLLECTION);
+  const docs = await collection.find({}).toArray();
+  const counts = Object.fromEntries(docs.map((doc) => [doc.linkId, doc.count]));
+
+  return NextResponse.json({ counts });
+}
+
 export async function POST(request: NextRequest) {
   const body = await request.json().catch(() => null);
   const linkId = body?.linkId;
