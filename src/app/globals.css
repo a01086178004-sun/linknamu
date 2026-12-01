@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fff4e8;
+  --foreground: #4a3728;
+}
+
+.dark {
+  --background: #1b140f;
+  --foreground: #f3e8da;
+}
+
+html {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+    sans-serif;
+}
+
+body {
+  color: var(--foreground);
+  background: linear-gradient(160deg, #fff8f0 0%, #ffecd9 50%, #ffdcc2 100%);
+  min-height: 100vh;
+  transition: background-color 0.4s ease, color 0.3s ease;
+}
+
+.dark body {
+  background: linear-gradient(160deg, #1b140f 0%, #241c15 50%, #2d2319 100%);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
